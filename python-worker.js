@@ -1,22 +1,60 @@
-const BASE='https://cdn.jsdelivr.net/pyodide/v0.29.3/full/';
-let enginePromise=null;
-async function engine(){if(!enginePromise)enginePromise=(async()=>{importScripts(BASE+'pyodide.js');const py=await loadPyodide({indexURL:BASE});postMessage({type:'ready'});return py})();return enginePromise}
-self.onmessage=async e=>{if(e.data.type!=='run')return;try{const py=await engine();py.globals.set('student_code',e.data.code);const result=await py.runPythonAsync(`import io,sys,traceback,ast
-_buffer=io.StringIO()
-_old_out,_old_err=sys.stdout,sys.stderr
+import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v0.29.3/full/pyodide.mjs";
+
+const BASE = "https://cdn.jsdelivr.net/pyodide/v0.29.3/full/";
+let enginePromise = null;
+
+function getEngine() {
+  if (!enginePromise) {
+    enginePromise = loadPyodide({ indexURL: BASE });
+  }
+  return enginePromise;
+}
+
+self.onmessage = async (event) => {
+  if (event.data.type !== "run") return;
+
+  try {
+    const py = await getEngine();
+    self.postMessage({ type: "ready" });
+
+    py.globals.set("student_code", event.data.code);
+
+    const output = await py.runPythonAsync(`
+import io
+import sys
+import traceback
+
+buffer = io.StringIO()
+old_stdout = sys.stdout
+old_stderr = sys.stderr
+
 try:
-    sys.stdout=sys.stderr=_buffer
+    sys.stdout = buffer
+    sys.stderr = buffer
+
     try:
-        _tree=ast.parse(student_code)
-        if _tree.body and isinstance(_tree.body[-1],ast.Expr):
-            _last=ast.Expression(_tree.body.pop().value)
-            exec(compile(_tree,'<alumno>','exec'),globals())
-            _value=eval(compile(_last,'<alumno>','eval'),globals())
-            if _value is not None: print(repr(_value))
-        else:
-            exec(compile(_tree,'<alumno>','exec'),globals())
+        exec(student_code)
     except BaseException:
         traceback.print_exc()
 finally:
-    sys.stdout,sys.stderr=_old_out,_old_err
-_buffer.getvalue()`);postMessage({type:'result',output:String(result),error:String(result).includes('Traceback (most recent call last)')})}catch(err){postMessage({type:'error',output:String(err)})}};
+    sys.stdout = old_stdout
+    sys.stderr = old_stderr
+
+buffer.getvalue()
+`);
+
+    const result = String(output);
+
+    self.postMessage({
+      type: "result",
+      output: result,
+      error: result.includes("Traceback (most recent call last)")
+    });
+
+  } catch (error) {
+    self.postMessage({
+      type: "error",
+      output: String(error)
+    });
+  }
+};
