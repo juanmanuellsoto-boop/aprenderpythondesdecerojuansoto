@@ -1,4 +1,4 @@
-const BASE='https://cdn.jsdelivr.net/pyodide/v314.0.8/full/';
+const BASE='https://cdn.jsdelivr.net/pyodide/v0.29.3/full/';
 let enginePromise=null;
 async function engine(){if(!enginePromise)enginePromise=(async()=>{importScripts(BASE+'pyodide.js');const py=await loadPyodide({indexURL:BASE});postMessage({type:'ready'});return py})();return enginePromise}
 self.onmessage=async e=>{if(e.data.type!=='run')return;try{const py=await engine();py.globals.set('student_code',e.data.code);const result=await py.runPythonAsync(`import io,sys,traceback,ast
