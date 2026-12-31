@@ -1,0 +1,31 @@
+let lessons=[],selected=1;let done=new Set(JSON.parse(localStorage.getItem('python_done')||'[]'));const $=s=>document.querySelector(s);function text(el,value){el.textContent=value}function save(){localStorage.setItem('python_done',JSON.stringify([...done]));$('#bar').style.width=(done.size/lessons.length*100)+'%';text($('#progressText'),`${done.size} de ${lessons.length} lecciones completadas`)}function node(tag,txt,cls){let x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x}function renderNav(){let nav=$('#nav');nav.replaceChildren();let filter=$('#search').value.toLowerCase();lessons.filter(l=>`${l.title} ${l.concept}`.toLowerCase().includes(filter)).forEach(l=>{let b=node('button',`${done.has(l.id)?'✓ ':' '}${l.id}. ${l.title}`,l.id===selected?'active':'');b.onclick=()=>{selected=l.id;render()};nav.append(b)})}function render(){if(pythonWorker){pythonWorker.terminate();pythonWorker=null;pythonBusy=false;pythonReady=false}renderNav();let l=lessons.find(x=>x.id===selected),a=$('#lesson');a.replaceChildren();a.append(node('span',`Lección ${l.id} de ${lessons.length} · Módulo ${Math.ceil(l.id/5)}`,'pill'),node('h2',l.title),node('h3','¿Qué vas a aprender?'),node('p',l.explanation),node('h3','Concepto clave'),node('p',l.concept),node('h3','Ejemplo explicado'));let pre=node('pre');pre.append(node('code',l.code));a.append(pre);a.append(buildEditor(l));let copy=node('button','Copiar código','secondary');copy.onclick=()=>navigator.clipboard?.writeText(l.code);a.append(copy,node('p','Consejo: escribe el código tú mismo en Python, ejecútalo y cambia alguna parte para experimentar.'),node('h3','Tu práctica'));a.append(node('p',l.task,'task'),node('h3','Comprueba lo aprendido'),node('p',l.question));let opts=node('div',undefined,'options');l.options.forEach((o,i)=>{let lab=node('label'),radio=document.createElement('input');radio.type='radio';radio.name='quiz';radio.value=i;lab.append(radio,document.createTextNode(o));opts.append(lab)});a.append(opts);let feedback=node('p','','feedback');let check=node('button','Comprobar respuesta','secondary');check.onclick=()=>{let checked=a.querySelector('input[name="quiz"]:checked');text(feedback,!checked?'Selecciona una respuesta.':Number(checked.value)===l.answer?'¡Correcto! Ahora completa el ejercicio práctico.':'Vuelve a leer el concepto clave e inténtalo otra vez.')};a.append(check,feedback);let complete=node('button',done.has(l.id)?'✓ Completada':'Marcar como completada','primary');complete.onclick=()=>{done.add(l.id);save();render()};a.append(complete);if(l.id<lessons.length){let next=node('button','Siguiente lección →','secondary');next.onclick=()=>{selected++;render();window.scrollTo(0,0)};a.append(next)}let video=node('p');let link=node('a','Ver curso en YouTube (vídeo con capítulos)');link.href='https://www.youtube.com/watch?v=DLikpfc64cA';link.target='_blank';link.rel='noopener';video.append(link);a.append(node('h3','Videotutorial de apoyo'),video)}$('#search').addEventListener('input',renderNav);fetch('lessons.json').then(r=>r.json()).then(data=>{lessons=data;save();render()}).catch(()=>text($('#lesson'),'No se han podido cargar las lecciones. Abre la aplicación desde un servidor web o un alojamiento HTTPS.'));if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+let pythonWorker=null,pythonReady=false,pythonBusy=false,editorCounter=0;
+function buildEditor(lesson){
+ const section=node('section');section.className='editor';
+ section.append(node('h3','Laboratorio Python: escribe y ejecuta'));
+ section.append(node('p','Modifica el ejemplo y pulsa Ejecutar. El código se procesa en tu navegador con Pyodide. La primera carga requiere Internet.'));
+ const label=node('label','Tu código Python');label.htmlFor='python-editor';section.append(label);
+ const area=node('textarea');area.id='python-editor';area.rows=11;area.spellcheck=false;area.value=localStorage.getItem('code_lesson_'+lesson.id)??lesson.code;
+ area.addEventListener('input',()=>localStorage.setItem('code_lesson_'+lesson.id,area.value));section.append(area);
+ const run=node('button','▶ Ejecutar Python','primary');run.type='button';
+ const reset=node('button','Restaurar ejemplo','secondary');reset.type='button';
+ const stop=node('button','Detener y reiniciar motor','secondary');stop.type='button';
+ const status=node('p','Motor aún no iniciado.','status');status.setAttribute('role','status');
+ const output=node('pre','La salida aparecerá aquí.');output.setAttribute('aria-live','polite');
+ reset.onclick=()=>{area.value=lesson.code;localStorage.setItem('code_lesson_'+lesson.id,area.value)};
+ stop.onclick=()=>{if(pythonWorker)pythonWorker.terminate();pythonWorker=null;pythonReady=false;pythonBusy=false;run.disabled=false;text(status,'Motor detenido. Pulsa Ejecutar para reiniciarlo.');text(output,'')};
+ run.onclick=()=>{
+ if(pythonBusy)return;
+ pythonBusy=true;run.disabled=true;text(status,'Preparando Python o ejecutando código…');text(output,'');
+ if(!pythonWorker){pythonWorker=new Worker('./python-worker.js');pythonReady=false;pythonWorker.onmessage=e=>{
+  const m=e.data;
+  if(m.type==='ready'){pythonReady=true;text(status,'Python listo.');return}
+  if(m.type==='result'){pythonBusy=false;const active=document.getElementById('python-editor');if(active===area){run.disabled=false;text(status,m.error?'El programa terminó con un error.':'Ejecución terminada.');text(output,m.output||'(Sin salida: usa print() para mostrar resultados.)')}return}
+  if(m.type==='error'){pythonBusy=false;if(document.getElementById('python-editor')===area){run.disabled=false;text(status,'No se pudo cargar Python. Comprueba tu conexión.');text(output,m.output)}}};pythonWorker.onerror=e=>{pythonBusy=false;run.disabled=false;text(status,'Error al iniciar el motor Python.');text(output,e.message||'Error desconocido');pythonWorker?.terminate();pythonWorker=null};
+ }
+ pythonWorker.postMessage({type:'run',code:area.value});
+ };
+ section.append(run,reset,stop,status,node('h4','Salida del programa'),output);
+ section.append(node('p','Nota: input() interactivo y el acceso a archivos de tu ordenador no están habilitados en este laboratorio. Evita bucles infinitos; usa Detener si se bloquea.','hint'));
+ return section;
+}

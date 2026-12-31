@@ -1,0 +1,452 @@
+[
+  {
+    "id": 1,
+    "title": "¿Qué es programar?",
+    "concept": "Instrucciones, algoritmos y programas",
+    "code": "print(\"¡Hola, mundo!\")",
+    "task": "Escribe un saludo con print().",
+    "explanation": "En esta lección aprenderás instrucciones, algoritmos y programas. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «¿Qué es programar?»?",
+    "options": [
+      "Instrucciones, algoritmos y programas",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 2,
+    "title": "Preparar el entorno",
+    "concept": "Python, IDLE y archivos .py",
+    "code": "print(\"Estoy aprendiendo Python\")",
+    "task": "Crea y ejecuta tu primer archivo .py.",
+    "explanation": "En esta lección aprenderás python, idle y archivos .py. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Preparar el entorno»?",
+    "options": [
+      "Python, IDLE y archivos .py",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 3,
+    "title": "Mostrar información",
+    "concept": "La función print y los comentarios",
+    "code": "print(\"Me gusta aprender\")\n# Mi primer comentario",
+    "task": "Muestra tres mensajes diferentes.",
+    "explanation": "En esta lección aprenderás la función print y los comentarios. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Mostrar información»?",
+    "options": [
+      "La función print y los comentarios",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 4,
+    "title": "Variables",
+    "concept": "Guardar datos con nombres",
+    "code": "nombre = \"Ana\"\nprint(nombre)",
+    "task": "Guarda tu ciudad en una variable.",
+    "explanation": "En esta lección aprenderás guardar datos con nombres. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Variables»?",
+    "options": [
+      "Guardar datos con nombres",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 5,
+    "title": "Tipos de datos",
+    "concept": "str, int, float y bool",
+    "code": "edad = 25\naltura = 1.72\nactivo = True\nprint(type(edad))",
+    "task": "Crea un valor de cada tipo.",
+    "explanation": "En esta lección aprenderás str, int, float y bool. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Tipos de datos»?",
+    "options": [
+      "str, int, float y bool",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 6,
+    "title": "Operaciones",
+    "concept": "Sumar, restar, multiplicar y dividir",
+    "code": "precio = 120\nprint(precio * 2)",
+    "task": "Calcula el precio de tres productos.",
+    "explanation": "En esta lección aprenderás sumar, restar, multiplicar y dividir. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Operaciones»?",
+    "options": [
+      "Sumar, restar, multiplicar y dividir",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 7,
+    "title": "Textos",
+    "concept": "Concatenación y f-strings",
+    "code": "nombre = \"Ana\"\nprint(f\"Hola, {nombre}\")",
+    "task": "Construye un saludo personalizado.",
+    "explanation": "En esta lección aprenderás concatenación y f-strings. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Textos»?",
+    "options": [
+      "Concatenación y f-strings",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 8,
+    "title": "Entrada de datos",
+    "concept": "Leer información con input",
+    "code": "nombre = input(\"¿Cómo te llamas? \")\nprint(nombre)",
+    "task": "Pide al usuario su comida favorita.",
+    "explanation": "En esta lección aprenderás leer información con input. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Entrada de datos»?",
+    "options": [
+      "Leer información con input",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 9,
+    "title": "Conversiones",
+    "concept": "int, float y str",
+    "code": "edad = int(input(\"Edad: \"))\nprint(edad + 1)",
+    "task": "Calcula la edad del año próximo.",
+    "explanation": "En esta lección aprenderás int, float y str. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Conversiones»?",
+    "options": [
+      "int, float y str",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 10,
+    "title": "Comparaciones",
+    "concept": "Igualdad, desigualdad y orden",
+    "code": "print(10 > 5)\nprint(3 == 4)",
+    "task": "Prueba cuatro comparaciones.",
+    "explanation": "En esta lección aprenderás igualdad, desigualdad y orden. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Comparaciones»?",
+    "options": [
+      "Igualdad, desigualdad y orden",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 11,
+    "title": "Condiciones if",
+    "concept": "Tomar decisiones",
+    "code": "edad = 18\nif edad >= 18:\n    print(\"Mayor de edad\")",
+    "task": "Comprueba si una nota aprueba.",
+    "explanation": "En esta lección aprenderás tomar decisiones. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Condiciones if»?",
+    "options": [
+      "Tomar decisiones",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 12,
+    "title": "else y elif",
+    "concept": "Varias alternativas",
+    "code": "nota = 7\nif nota >= 7:\n    print(\"Bien\")\nelse:\n    print(\"A practicar\")",
+    "task": "Clasifica tres niveles de nota.",
+    "explanation": "En esta lección aprenderás varias alternativas. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «else y elif»?",
+    "options": [
+      "Varias alternativas",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 13,
+    "title": "Lógica booleana",
+    "concept": "and, or y not",
+    "code": "edad = 20\ntiene_entrada = True\nprint(edad >= 18 and tiene_entrada)",
+    "task": "Combina dos condiciones.",
+    "explanation": "En esta lección aprenderás and, or y not. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Lógica booleana»?",
+    "options": [
+      "and, or y not",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 14,
+    "title": "Bucles while",
+    "concept": "Repetir mientras se cumpla algo",
+    "code": "contador = 1\nwhile contador <= 3:\n    print(contador)\n    contador += 1",
+    "task": "Cuenta del 1 al 10.",
+    "explanation": "En esta lección aprenderás repetir mientras se cumpla algo. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Bucles while»?",
+    "options": [
+      "Repetir mientras se cumpla algo",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 15,
+    "title": "Bucles for",
+    "concept": "Recorrer secuencias",
+    "code": "for numero in range(1, 6):\n    print(numero)",
+    "task": "Imprime los números pares del 2 al 20.",
+    "explanation": "En esta lección aprenderás recorrer secuencias. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Bucles for»?",
+    "options": [
+      "Recorrer secuencias",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 16,
+    "title": "Listas",
+    "concept": "Guardar varios elementos",
+    "code": "frutas = [\"pera\", \"uva\"]\nfrutas.append(\"manzana\")\nprint(frutas)",
+    "task": "Crea una lista de cinco canciones.",
+    "explanation": "En esta lección aprenderás guardar varios elementos. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Listas»?",
+    "options": [
+      "Guardar varios elementos",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 17,
+    "title": "Índices y cortes",
+    "concept": "Acceder a posiciones",
+    "code": "colores = [\"rojo\", \"azul\", \"verde\"]\nprint(colores[0])\nprint(colores[:2])",
+    "task": "Muestra el último elemento de una lista.",
+    "explanation": "En esta lección aprenderás acceder a posiciones. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Índices y cortes»?",
+    "options": [
+      "Acceder a posiciones",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 18,
+    "title": "Tuplas y conjuntos",
+    "concept": "Colecciones especiales",
+    "code": "punto = (3, 4)\nunicos = {1, 2, 2, 3}\nprint(unicos)",
+    "task": "Crea una tupla y un conjunto.",
+    "explanation": "En esta lección aprenderás colecciones especiales. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Tuplas y conjuntos»?",
+    "options": [
+      "Colecciones especiales",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 19,
+    "title": "Diccionarios",
+    "concept": "Guardar datos con claves",
+    "code": "persona = {\"nombre\": \"Ana\", \"edad\": 25}\nprint(persona[\"nombre\"])",
+    "task": "Crea un diccionario de un libro.",
+    "explanation": "En esta lección aprenderás guardar datos con claves. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Diccionarios»?",
+    "options": [
+      "Guardar datos con claves",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 20,
+    "title": "Funciones",
+    "concept": "Reutilizar instrucciones",
+    "code": "def saludar(nombre):\n    return f\"Hola, {nombre}\"\nprint(saludar(\"Ana\"))",
+    "task": "Crea una función que duplique un número.",
+    "explanation": "En esta lección aprenderás reutilizar instrucciones. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Funciones»?",
+    "options": [
+      "Reutilizar instrucciones",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 21,
+    "title": "Parámetros y retorno",
+    "concept": "Entradas y salidas de funciones",
+    "code": "def sumar(a, b):\n    return a + b\nprint(sumar(3, 5))",
+    "task": "Crea una función para calcular descuentos.",
+    "explanation": "En esta lección aprenderás entradas y salidas de funciones. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Parámetros y retorno»?",
+    "options": [
+      "Entradas y salidas de funciones",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 22,
+    "title": "Errores y excepciones",
+    "concept": "Leer mensajes y usar try/except",
+    "code": "try:\n    numero = int(\"hola\")\nexcept ValueError:\n    print(\"No es un número\")",
+    "task": "Controla un dato numérico incorrecto.",
+    "explanation": "En esta lección aprenderás leer mensajes y usar try/except. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Errores y excepciones»?",
+    "options": [
+      "Leer mensajes y usar try/except",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 23,
+    "title": "Archivos de texto",
+    "concept": "Guardar y recuperar información",
+    "code": "with open(\"nota.txt\", \"w\", encoding=\"utf-8\") as archivo:\n    archivo.write(\"Hola\")",
+    "task": "Guarda una lista de tareas en un archivo.",
+    "explanation": "En esta lección aprenderás guardar y recuperar información. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Archivos de texto»?",
+    "options": [
+      "Guardar y recuperar información",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 24,
+    "title": "Módulos",
+    "concept": "Importar herramientas de Python",
+    "code": "import random\nprint(random.randint(1, 6))",
+    "task": "Simula un dado.",
+    "explanation": "En esta lección aprenderás importar herramientas de python. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Módulos»?",
+    "options": [
+      "Importar herramientas de Python",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 25,
+    "title": "Entornos y paquetes",
+    "concept": "pip, venv y dependencias",
+    "code": "python -m venv .venv\n# Comando de terminal, no código Python",
+    "task": "Crea un entorno virtual en tu ordenador.",
+    "explanation": "En esta lección aprenderás pip, venv y dependencias. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Entornos y paquetes»?",
+    "options": [
+      "pip, venv y dependencias",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 26,
+    "title": "Comprensiones",
+    "concept": "Construir listas con expresiones",
+    "code": "cuadrados = [n*n for n in range(5)]\nprint(cuadrados)",
+    "task": "Genera una lista de números pares.",
+    "explanation": "En esta lección aprenderás construir listas con expresiones. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Comprensiones»?",
+    "options": [
+      "Construir listas con expresiones",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 27,
+    "title": "Clases y objetos",
+    "concept": "Introducción a la POO",
+    "code": "class Perro:\n    def __init__(self, nombre):\n        self.nombre = nombre\nmascota = Perro(\"Luna\")\nprint(mascota.nombre)",
+    "task": "Crea una clase Libro.",
+    "explanation": "En esta lección aprenderás introducción a la poo. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Clases y objetos»?",
+    "options": [
+      "Introducción a la POO",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 28,
+    "title": "Pruebas y depuración",
+    "concept": "Comprobar y corregir código",
+    "code": "def doble(n):\n    return n * 2\nassert doble(4) == 8",
+    "task": "Escribe tres pruebas con assert.",
+    "explanation": "En esta lección aprenderás comprobar y corregir código. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Pruebas y depuración»?",
+    "options": [
+      "Comprobar y corregir código",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 29,
+    "title": "Proyecto: lista de tareas",
+    "concept": "Combinar listas, bucles y entradas",
+    "code": "tareas = []\ntareas.append(\"Estudiar Python\")\nfor tarea in tareas:\n    print(tarea)",
+    "task": "Construye una lista de tareas con menú.",
+    "explanation": "En esta lección aprenderás combinar listas, bucles y entradas. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Proyecto: lista de tareas»?",
+    "options": [
+      "Combinar listas, bucles y entradas",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 30,
+    "title": "Proyecto final",
+    "concept": "Planificar, construir y mejorar",
+    "code": "def menu():\n    print(\"1. Añadir\")\n    print(\"2. Ver\")\nmenu()",
+    "task": "Crea una agenda, un cuestionario o un registro de gastos.",
+    "explanation": "En esta lección aprenderás planificar, construir y mejorar. Lee el ejemplo línea por línea, cambia un valor y observa qué ocurre. Si aparece un error, vuelve a leer el mensaje: equivocarse es parte del aprendizaje.",
+    "question": "¿Cuál es el objetivo principal de «Proyecto final»?",
+    "options": [
+      "Planificar, construir y mejorar",
+      "Memorizar código sin comprenderlo",
+      "Evitar practicar"
+    ],
+    "answer": 0
+  }
+]
