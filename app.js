@@ -17,7 +17,7 @@ function buildEditor(lesson){
  run.onclick=()=>{
  if(pythonBusy)return;
  pythonBusy=true;run.disabled=true;text(status,'Preparando Python o ejecutando código…');text(output,'');
- if(!pythonWorker){pythonWorker=new Worker('./python-worker.js');pythonReady=false;pythonWorker.onmessage=e=>{
+if(!pythonWorker){pythonWorker=new Worker('./python-worker.js', {type:'module'});pythonReady=false;pythonWorker.onmessage=e=>{
   const m=e.data;
   if(m.type==='ready'){pythonReady=true;text(status,'Python listo.');return}
   if(m.type==='result'){pythonBusy=false;const active=document.getElementById('python-editor');if(active===area){run.disabled=false;text(status,m.error?'El programa terminó con un error.':'Ejecución terminada.');text(output,m.output||'(Sin salida: usa print() para mostrar resultados.)')}return}
